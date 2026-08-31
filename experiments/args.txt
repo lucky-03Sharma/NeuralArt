@@ -1,0 +1,4 @@
+content_dir: C:\Users\smile_3\Desktop\NeuralArt\content_data
+style_dir: C:\Users\smile_3\Desktop\NeuralArt\style_data
+vgg: C:\Users\smile_3\Desktop\NeuralArt\vgg_normalised.pth
+experiment: C:\Users\smile_3\Desktop\NeuralArt\experiments
