@@ -4,20 +4,35 @@ from torch.utils.data import DataLoader
 import torch.optim as optim
 from pathlib import Path
 from utils.utils import *
-from utils.models import *
+from utils.models import VGGEncoder, Decoder
 from tqdm import tqdm
 from torchvision.utils import save_image
 
 
-def parse_arguments():
+def parse_args():
     parser = argparse.ArgumentParser()
 
-    parser.add_argument('--content_dir', type=str, default='/home/ubuntu/Desktop/NST_Code/content_data',
-                        help='Location of content dataset')
-    parser.add_argument('--style_dir', type=str, default='/home/ubuntu/Desktop/NST_Code/style_data',
-                        help='Location of style dataset')
-    parser.add_argument('--vgg', type=str, default='/home/ubuntu/Desktop/NST_Code/vgg_normalised.pth',
-                        help='Location of pre-trained VGG')
+    parser.add_argument(
+        '--content_dir',
+        type=str,
+        default=r'C:\Users\smile_3\Desktop\NeuralArt\content_data',
+        help='Path to the content images directory'
+    )
+
+    parser.add_argument(
+        '--style_dir',
+        type=str,
+        default=r'C:\Users\smile_3\Desktop\NeuralArt\style_data',
+        help='Path to the style images directory'
+    )
+
+    parser.add_argument(
+        '--vgg',
+        type=str,
+        default=r'C:\Users\smile_3\Desktop\NeuralArt\vgg_normalised.pth',
+        help='Path to the pre-trained VGG model'
+    )
+
     parser.add_argument('--experiment', type=str, default='experiment1',
                         help='Name of experiment')
     
@@ -65,7 +80,7 @@ def parse_arguments():
 
 
 def main():
-    args = parse_arguments()
+    args = parse_args()
     
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     save_dir = Path('experiment') / args.experiment
@@ -155,7 +170,7 @@ def main():
 
             optimizer.zero_grad()
             loss.backward()
-            optimizer.step()
+            optimizer.step() #changes the weights of the decoder
 
             progress_bar.set_description(f'Loss:{loss.item():4f}, Content Loss: {loss_c.item():4f}, Style Loss: {loss_s.item():4f}')
 
@@ -163,7 +178,7 @@ def main():
             running_closs += loss_c.item()
             running_sloss += loss_s.item()
         
-        scheduler.step()
+        scheduler.step()  # changes the learning rate
 
         running_loss /= len(content_dataloader)
         running_closs /= len(content_dataloader)
@@ -185,3 +200,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+   
