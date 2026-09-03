@@ -35,7 +35,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 encoder = VGGEncoder('vgg_normalised.pth').to(device)
 decoder = Decoder().to(device)
-decoder.load_state_dict(torch.load(r'C:\\Users\\smile_3\\Desktop\\NeuralArt\\experiment\\trial2\\decoder_2.pth'))
+decoder.load_state_dict(torch.load(r'C:\\Users\\smile_3\\Desktop\\NeuralArt\\experiment\\trial4\\decoder_4.pth'))
 
 encoder.eval()
 decoder.eval()
@@ -61,8 +61,11 @@ def style_transfer(content_image, style_image, encoder, decoder, alpha, device):
         content_feats = encoder(content_image, is_test=True)
         style_feats = encoder(style_image, is_test=True)
 
+        # Apply AdaIN: transfer style statistics to content
         stylized_feats = adaptive_instance_normalization(content_feats, style_feats)
 
+        # Interpolate between content and stylized features
+        # Higher alpha = more style, lower alpha = more content
         stylized_feats = alpha * stylized_feats + (1 - alpha) * content_feats
 
         stylized_image = decoder(stylized_feats)
@@ -135,6 +138,16 @@ def index():
 @app.route('/uploads/<filename>')
 def send_image(filename):
     return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
+
+
+@app.route('/content/<filename>')
+def send_content(filename):
+    return send_from_directory('content_data', filename)
+
+
+@app.route('/style/<filename>')
+def send_style(filename):
+    return send_from_directory('style_data', filename)
 
 
 @app.route('/examples/<path:filename>')

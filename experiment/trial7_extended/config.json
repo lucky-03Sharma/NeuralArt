@@ -1,0 +1,23 @@
+{
+  "experiment": "trial7_extended",
+  "content_dir": "C:\\Users\\smile_3\\Desktop\\NeuralArt\\content_data",
+  "style_dir": "C:\\Users\\smile_3\\Desktop\\NeuralArt\\style_data",
+  "vgg_path": "C:\\Users\\smile_3\\Desktop\\NeuralArt\\vgg_normalised.pth",
+  "final_size": 128,
+  "content_size": 256,
+  "style_size": 256,
+  "crop": true,
+  "batch_size": 2,
+  "lr": 0.0001,
+  "lr_decay": 5e-06,
+  "epochs": 1000,
+  "content_weight": 1.0,
+  "style_weight": 10.0,
+  "grad_clip": 5.0,
+  "log_interval": 10,
+  "sample_interval": 25,
+  "checkpoint_interval": 100,
+  "resume": false,
+  "decoder_path": null,
+  "optimizer_path": null
+}
